@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Carbon\Carbon;
+use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,5 +23,6 @@ class AppServiceProvider extends ServiceProvider
     {
         app()->setLocale('id');
         Carbon::setLocale('id');
+        CreateRecord::disableCreateAnother();
     }
 }
