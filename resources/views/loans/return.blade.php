@@ -2,211 +2,236 @@
 
 @section('title', 'Ajukan Pengembalian - ' . $loan->loan_code . ' - INVENTA')
 
-@push('styles')
-<style>
-    .receipt-label {
-        display: block;
-        font-size: 0.75rem;
-        margin-bottom: 0.125rem;
-        font-weight: 500;
-        color: #94a3b8;
-    }
-    .receipt-value {
-        display: block;
-        font-size: 12px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-</style>
-@endpush
-
 @section('content')
-<div class="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-1 flex flex-col items-center justify-center">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-10 w-full">
-        <div class="text-center">
-            <div class="w-10 h-10 rounded-md bg-teal-50 border border-teal-200 text-teal-600 mx-auto flex items-center justify-center mb-4 shadow-sm">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+<section class="bg-white py-5 sm:py-8 flex-1">
+    <div class="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8">
+        <div class="mb-5 sm:mb-6">
+            <a href="{{ route('loans.my') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#092328] transition mb-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                 </svg>
-            </div>
-            <h1 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Ajukan Pengembalian</h1>
-            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                Jepret kondisi fisik barang inventaris menggunakan kamera HP Anda saat ini sebagai bukti dokumentasi sistem.
+                <span>Kembali ke Peminjaman Saya</span>
+            </a>
+
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight text-[#092328]">
+                Ajukan Pengembalian
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Ambil foto kondisi fisik barang inventaris menggunakan kamera HP Anda sebagai bukti dokumentasi sistem.
             </p>
         </div>
 
-        <div class="my-6 sm:my-8 p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-            <div class="grid grid-cols-2 gap-3 pb-4 border-b border-slate-200">
-                <div>
-                    <span class="receipt-label">Kode Transaksi</span>
-                    <span class="text-sm sm:text-xl font-extrabold text-teal-700 tracking-wide block">{{ $loan->loan_code }}</span>
-                </div>
-                <div class="text-right">
-                    <span class="receipt-label">Batas Waktu Pengembalian</span>
-                    <span class="text-xs sm:text-sm font-semibold {{ $loan->expected_return_at && $loan->expected_return_at->isPast() ? 'text-rose-600 font-bold' : 'text-slate-700' }} block">
-                        {{ $loan->expected_return_at ? $loan->expected_return_at->format('d M Y, H:i') . ' WIB' : '-' }}
-                    </span>
-                </div>
-            </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+            <div class="lg:col-span-7">
+                <form action="{{ route('loans.return.submit', $loan->loan_code) }}" method="POST" enctype="multipart/form-data" id="return-form">
+                    @csrf
 
-            <div class="space-y-2 pb-4 border-b border-slate-200">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="receipt-label">Barang yang Dikembalikan</span>
-                    <span class="text-[11px] text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md font-semibold whitespace-nowrap">Sedang Dipinjam</span>
-                </div>
-                <div class="space-y-2">
-                    @foreach ($loan->items as $item)
-                        <div class="py-1">
-                            <span class="font-bold text-slate-900 block text-sm leading-snug">{{ $item->name }}</span>
-                            @if($item->description)
-                                <span class="text-xs text-slate-400 block mt-0.5">{{ $item->description }}</span>
-                            @endif
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label class="form-label">
+                                Foto Fisik Barang <span class="text-rose-500">*</span>
+                            </label>
+
+                            <input
+                                type="file"
+                                id="camera-input"
+                                name="photo"
+                                accept="image/*"
+                                capture="environment"
+                                class="hidden"
+                                required
+                                onchange="handlePhotoSelected(event)"
+                            >
+
+                            <div id="camera-trigger-box" onclick="document.getElementById('camera-input').click()" class="border-2 border-dashed border-slate-300 hover:border-[#2A835F] bg-[#F8FAF9] rounded-md p-6 text-center cursor-pointer transition space-y-2">
+                                <div class="w-10 h-10 rounded-md bg-[#12544F] text-white flex items-center justify-center mx-auto">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <span class="text-sm font-bold text-[#092328] block">Buka Kamera &amp; Ambil Foto</span>
+                                <span class="text-xs text-slate-500 block">Format JPG atau PNG, maksimal 5 MB</span>
+                            </div>
+
+                            <div id="photo-preview-box" class="hidden space-y-3">
+                                <div class="relative rounded-md overflow-hidden border border-slate-300 bg-[#092328] max-h-96 flex items-center justify-center">
+                                    <img id="photo-preview-img" src="" alt="Preview Bukti Foto" class="w-full h-auto object-contain max-h-96">
+                                    <div class="absolute bottom-3 left-3 bg-[#092328]/85 text-white text-xs tabular-nums px-2.5 py-1 rounded border border-white/15">
+                                        <span id="preview-timestamp">{{ now()->format('d M Y, H:i') }} WIB</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="text-xs text-[#2A835F] font-bold">Foto berhasil diambil</span>
+                                    <button type="button" onclick="document.getElementById('camera-input').click()" class="text-xs font-bold text-[#092328] bg-white hover:bg-slate-50 px-3 py-1.5 rounded-md border border-slate-300 transition">
+                                        Ambil Ulang Foto
+                                    </button>
+                                </div>
+                            </div>
+
+                            @error('photo')
+                                <p class="text-xs text-rose-600 font-bold mt-2">{{ $message }}</p>
+                            @enderror
                         </div>
-                    @endforeach
-                </div>
+
+                        <div>
+                            <label for="return_notes" class="form-label">
+                                Catatan Peminjam <span class="text-slate-400 font-normal">(Opsional)</span>
+                            </label>
+                            <textarea
+                                name="return_notes"
+                                id="return_notes"
+                                rows="2"
+                                placeholder="Tambahkan catatan kondisi barang jika ada..."
+                                class="form-input leading-relaxed"
+                            >{{ old('return_notes') }}</textarea>
+                        </div>
+
+                        <div class="p-3.5 bg-[#F8FAF9] border-l-2 border-[#12544F] text-xs text-slate-700 leading-relaxed">
+                            <strong class="text-[#092328] block mb-0.5">Langkah Verifikasi Fisik di Loket:</strong>
+                            Setelah mengirim pengajuan, bawa fisik barang ke loket Tata Usaha untuk verifikasi kelengkapan dan pengambilan jaminan KTM Anda.
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
+                            <button type="submit" id="btn-submit" disabled class="btn-primary flex-1 w-full py-3 text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span>Kirim Pengajuan Pengembalian</span>
+                            </button>
+                            <a href="{{ route('loans.my') }}" class="w-full sm:w-auto text-center px-6 py-3 rounded-md border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">
+                                Batal
+                            </a>
+                        </div>
+                    </div>
+                </form>
             </div>
 
-            <div class="grid grid-cols-2 gap-x-4 gap-y-4">
-                <div>
-                    <span class="receipt-label">Peminjam</span>
-                    <span class="receipt-value">{{ $loan->borrower_name ?: auth()->user()->name }}</span>
-                    <span class="text-slate-500 text-[11px] block mt-0.5">{{ $loan->borrower_id_number ?: auth()->user()->nim }}</span>
-                    <span class="text-slate-500 text-[11px] block mt-0.5">{{ $loan->study_program ?: (auth()->user()->study_program ?? '-') }}</span>
-                </div>
+            <div class="lg:col-span-5 order-first lg:order-last">
+                <div class="p-4 sm:p-5 rounded-md bg-[#F8FAF9] border border-slate-200 space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <span class="text-[11px] sm:text-xs text-slate-500 block">Kode Peminjaman</span>
+                            <span class="text-lg sm:text-xl font-black tabular-nums text-[#12544F] tracking-tight block mt-0.5">{{ $loan->loan_code }}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[11px] sm:text-xs text-slate-500 block">Batas Kembali</span>
+                            <span class="text-xs sm:text-sm font-bold tabular-nums {{ $loan->expected_return_at && $loan->expected_return_at->isPast() ? 'text-rose-600' : 'text-[#092328]' }} block mt-0.5">
+                                {{ $loan->expected_return_at ? $loan->expected_return_at->format('d M Y, H:i') . ' WIB' : '-' }}
+                            </span>
+                        </div>
+                    </div>
 
-                <div>
-                    <span class="receipt-label">Lokasi Pemakaian</span>
-                    <span class="receipt-value">{{ $loan->destination_building ?: '-' }} &mdash; {{ $loan->destination_room ?: '-' }}</span>
-                    <span class="text-slate-500 text-[11px] block mt-0.5">WhatsApp: {{ $loan->phone_number ?: (auth()->user()->phone_number ?: '-') }}</span>
-                </div>
+                    <div class="space-y-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#12544F] block">Barang yang Dikembalikan</span>
+                        <div class="space-y-2">
+                            @foreach ($loan->items as $item)
+                                <div>
+                                    <span class="font-bold text-[#092328] block text-sm">{{ $item->name }}</span>
+                                    @if($item->description)
+                                        <span class="text-xs text-slate-500 block mt-0.5">{{ $item->description }}</span>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
 
-                <div>
-                    <span class="receipt-label">Dosen Pengajar</span>
-                    <span class="receipt-value">{{ $loan->lecturer_name ?: '-' }}</span>
-                </div>
+                    <div class="grid grid-cols-2 gap-4 text-xs sm:text-sm pt-1">
+                        <div>
+                            <span class="text-[11px] sm:text-xs text-slate-500 block">Peminjam</span>
+                            <span class="font-bold text-[#092328] block mt-0.5">{{ $loan->borrower_name ?: auth()->user()->name }}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 block tabular-nums">{{ $loan->borrower_id_number ?: auth()->user()->nim }}</span>
+                        </div>
 
-                <div>
-                    <span class="receipt-label">Waktu Peminjaman</span>
-                    <span class="receipt-value">{{ $loan->borrowed_at ? $loan->borrowed_at->format('d M Y, H:i') . ' WIB' : ($loan->created_at ? $loan->created_at->format('d M Y, H:i') . ' WIB' : '-') }}</span>
+                        <div>
+                            <span class="text-[11px] sm:text-xs text-slate-500 block">Lokasi Pemakaian</span>
+                            <span class="font-bold text-[#092328] block mt-0.5">{{ $loan->destination_building ?: '-' }}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-500 block">{{ $loan->destination_room ?: '-' }}</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-
-        <form action="{{ route('loans.return.submit', $loan->loan_code) }}" method="POST" enctype="multipart/form-data" id="return-form" class="space-y-6">
-            @csrf
-
-            <div class="space-y-2">
-                <label class="receipt-label !text-slate-700 !font-bold">
-                    Foto Fisik Barang <span class="text-rose-500">*</span>
-                </label>
-
-                <input 
-                    type="file" 
-                    id="camera-input" 
-                    name="photo" 
-                    accept="image/*" 
-                    capture="environment" 
-                    class="hidden" 
-                    required 
-                    onchange="handlePhotoSelected(event)"
-                >
-
-                <div id="camera-trigger-box" onclick="document.getElementById('camera-input').click()" class="border-2 border-dashed border-slate-300 hover:border-teal-500 bg-slate-50/70 hover:bg-teal-50/40 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition group space-y-3">
-                    <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center mx-auto shadow-sm group-hover:scale-105 transition">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="text-sm font-bold text-slate-800 block group-hover:text-teal-700 transition">Buka Kamera & Jepret Foto</span>
-                        
-                    </div>
-                </div>
-
-                <div id="photo-preview-box" class="hidden space-y-3">
-                    <div class="relative rounded-2xl overflow-hidden border border-slate-300 bg-slate-900 shadow-sm max-h-96 flex items-center justify-center">
-                        <img id="photo-preview-img" src="" alt="Preview Bukti Foto" class="w-full h-auto object-contain max-h-96">
-                        
-                        <div class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-sm text-white text-[11px] font-mono px-3 py-1.5 rounded-lg border border-white/20 flex items-center gap-1.5 shadow">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span id="preview-timestamp">{{ now()->format('d M Y, H:i') }} WIB</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3">
-                        <span class="text-xs text-emerald-600 font-bold flex items-center gap-1.5">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            <span>Foto berhasil diambil</span>
-                        </span>
-                        <button type="button" onclick="document.getElementById('camera-input').click()" class="text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl border border-slate-300 transition flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            <span>Ambil Ulang Foto</span>
-                        </button>
-                    </div>
-                </div>
-
-                @error('photo')
-                    <p class="text-xs text-rose-600 font-semibold mt-2">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="return_notes" class="receipt-label !text-slate-700 !font-bold">
-                    Catatan Peminjam <span class="text-slate-400 font-normal">(Opsional)</span>
-                </label>
-                <textarea 
-                    name="return_notes" 
-                    id="return_notes" 
-                    rows="2" 
-                    class="form-input text-xs leading-relaxed"
-                >{{ old('return_notes') }}</textarea>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
-                <x-heroicon-o-information-circle class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                <div class="leading-relaxed">
-                    <span class="font-bold block mb-0.5 text-amber-900">Langkah Verifikasi Fisik di Loket:</span>
-                    Setelah menekan tombol di bawah, bawa fisik barang ke loket Tata Usaha. Petugas akan mencocokkan kelengkapan fisik dengan sistem sebelum mengembalikan jaminan kartu identitas (KTM) Anda.
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center gap-3">
-                <button type="submit" id="btn-submit" disabled class="btn-primary flex-1 w-full py-3.5 text-sm font-bold shadow-md shadow-teal-700/10 disabled:opacity-50 disabled:cursor-not-allowed">
-                    <span>Kirim Pengajuan Pengembalian</span>
-                </button>
-                <a href="{{ route('loans.my') }}" class="w-full sm:w-auto text-center px-5 py-3.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-                    Batal
-                </a>
-            </div>
-        </form>
     </div>
-</div>
+</section>
 
 @push('scripts')
 <script>
     function handlePhotoSelected(event) {
-        const file = event.target.files[0];
+        const input = event.target;
+        const file = input.files[0];
         if (!file) return;
 
-        if (file.size > 5 * 1024 * 1024) {
-            alert('Ukuran foto terlalu besar. Maksimal 5 MB.');
-            event.target.value = '';
+        if (file.size > 20 * 1024 * 1024) {
+            alert('Ukuran foto terlalu besar. Maksimal 20 MB.');
+            input.value = '';
             return;
         }
 
         const reader = new FileReader();
         reader.onload = function(e) {
-            const previewImg = document.getElementById('photo-preview-img');
-            previewImg.src = e.target.result;
+            const img = new Image();
+            img.onload = function() {
+                const maxDim = 1280;
+                let width = img.width;
+                let height = img.height;
 
-            document.getElementById('camera-trigger-box').classList.add('hidden');
-            document.getElementById('photo-preview-box').classList.remove('hidden');
+                if (width > maxDim || height > maxDim) {
+                    if (width > height) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    } else {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+                }
 
-            document.getElementById('btn-submit').removeAttribute('disabled');
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                canvas.toBlob(function(blob) {
+                    if (blob && typeof DataTransfer !== 'undefined') {
+                        const compressedFile = new File([blob], 'return-photo.jpg', {
+                            type: 'image/jpeg',
+                            lastModified: Date.now()
+                        });
+                        const dt = new DataTransfer();
+                        dt.items.add(compressedFile);
+                        input.files = dt.files;
+
+                        const previewImg = document.getElementById('photo-preview-img');
+                        previewImg.src = URL.createObjectURL(blob);
+                    } else {
+                        const previewImg = document.getElementById('photo-preview-img');
+                        previewImg.src = e.target.result;
+                    }
+
+                    document.getElementById('camera-trigger-box').classList.add('hidden');
+                    document.getElementById('photo-preview-box').classList.remove('hidden');
+                    document.getElementById('btn-submit').removeAttribute('disabled');
+                }, 'image/jpeg', 0.8);
+            };
+            img.src = e.target.result;
         };
         reader.readAsDataURL(file);
+    }
+    const returnForm = document.getElementById('return-form');
+    if (returnForm) {
+        let isReturnSubmitting = false;
+        returnForm.addEventListener('submit', function (e) {
+            if (isReturnSubmitting) {
+                e.preventDefault();
+                return;
+            }
+            isReturnSubmitting = true;
+            const submitBtn = document.getElementById('btn-submit');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                const labelSpan = submitBtn.querySelector('span');
+                if (labelSpan) labelSpan.textContent = 'Mengirim Pengembalian...';
+            }
+        });
     }
 </script>
 @endpush
