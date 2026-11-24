@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,145 +7,167 @@
     <link rel="icon" type="image/svg+xml" href="/images/inventa-logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Lato"', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-
+        body { font-family: 'Lato', sans-serif; }
         .form-input {
             width: 100%;
             font-size: 0.875rem;
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 0.75rem;
-            padding: 0.625rem 0.875rem;
-            color: #0f172a;
-            transition: all 0.15s;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.375rem;
+            padding: 0.625rem 0.75rem;
+            color: #092328;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
         .form-input:focus {
             outline: none;
-            border-color: #0d9488;
-            background-color: #ffffff;
-            box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+            border-color: #2A835F;
+            box-shadow: 0 0 0 2px rgba(42, 131, 95, 0.18);
         }
-
         .form-label {
             display: block;
             font-size: 0.75rem;
-            font-weight: 600;
-            color: #334155;
+            font-weight: 700;
+            color: #092328;
             margin-bottom: 0.375rem;
         }
-
         .btn-primary {
             width: 100%;
-            padding: 0.875rem 1.5rem;
-            background-color: #0d9488;
+            padding: 0.75rem 1.25rem;
+            background-color: #2A835F;
             color: #ffffff;
             font-weight: 700;
             font-size: 0.875rem;
-            border-radius: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.2), 0 2px 4px -2px rgba(13, 148, 136, 0.2);
-            transition: all 0.15s;
+            border-radius: 0.375rem;
+            transition: background-color 0.15s;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            text-align: center;
         }
         .btn-primary:hover {
-            background-color: #0f766e;
-        }
-        .btn-primary:active {
-            transform: scale(0.99);
+            background-color: #12544F;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-between antialiased">
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-1 group">
-                <img src="/images/inventa-logo.svg" alt="INVENTA Logo" class="w-10 h-10 group-hover:scale-105 transition drop-shadow-sm">
-                <img src="/images/inventa-text.svg" alt="INVENTA" class="h-5 w-auto">
-            </a>
-        </div>
-    </header>
+<body class="bg-white text-[#092328] min-h-[100dvh] antialiased">
+    <div class="min-h-[100dvh] grid grid-cols-1 lg:grid-cols-2">
+        <aside class="hidden lg:flex relative bg-[#092328] text-white flex-col justify-between p-12 xl:p-16 overflow-hidden">
+            <img src="/images/hero-bg.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none select-none">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#092328]/85 via-[#092328]/80 to-[#092328] pointer-events-none"></div>
 
-    <main class="max-w-md mx-auto w-full px-4 py-8 sm:py-16 flex-1 flex flex-col justify-center">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
-            <div class="text-center mb-6">
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Masuk ke Akun</h1>
-                <p class="text-xs text-slate-500 mt-1">
-                    untuk pengajuan peminjaman barang.
+            <div class="relative z-10">
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
+                    <img src="/images/inventa-logo-dark.svg" alt="INVENTA Logo" class="w-9 h-9">
+                    <span class="text-xl font-black tracking-tight text-white leading-none">INVENTA</span>
+                </a>
+            </div>
+
+            <div class="relative z-10 max-w-lg space-y-4">
+                <p class="text-xs xl:text-sm font-bold uppercase tracking-wider text-[#8BBB92]">
+                    Rumpun Informatika, Fakultas Teknik UNESA
+                </p>
+                <h2 class="text-3xl xl:text-4xl font-black tracking-tight text-white leading-tight">
+                    Layanan Peminjaman Inventaris Kampus
+                </h2>
+                <p class="text-sm xl:text-base text-slate-300 leading-relaxed">
+                    Masuk menggunakan akun mahasiswa Anda untuk mengajukan peminjaman peralatan perkuliahan dan memantau status pengembalian di loket Tata Usaha.
                 </p>
             </div>
 
-            @if (session('success') || session('status'))
-                <div class="mb-5 p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-start gap-2">
-                    <x-heroicon-o-check-circle class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{{ session('success') ?? session('status') }}</span>
-                </div>
-            @endif
-
-            @if ($errors->any())
-                <div class="mb-5 p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs">
-                    <ul class="list-disc list-inside space-y-0.5 pl-1">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form action="{{ route('login') }}" method="POST" class="space-y-4">
-                @csrf
-
-                <div>
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus placeholder="nama@student.kampus.ac.id" class="form-input">
-                </div>
-
-                <div>
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" name="password" id="password" required placeholder="Masukkan password Anda" class="form-input">
-                </div>
-
-                <div class="flex items-center justify-between text-xs pt-1">
-                    <label class="flex items-center gap-2 cursor-pointer text-slate-600">
-                        <input type="checkbox" name="remember" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500">
-                        <span>Ingat saya</span>
-                    </label>
-                </div>
-
-                <div class="pt-2">
-                    <button type="submit" class="btn-primary">
-                        <span>Masuk Akun</span>
-                    </button>
-                </div>
-            </form>
-
-            <div class="mt-6 pt-5 border-t border-slate-100 text-center text-xs text-slate-500">
-                Belum punya akun peminjam?
-                <a href="{{ route('register') }}" class="font-bold text-teal-700 hover:text-teal-800 underline ml-0.5">
-                    Daftar di sini
-                </a>
+            <div class="relative z-10 text-xs xl:text-sm text-slate-400">
+                &copy; {{ date('Y') }} <strong class="text-white font-bold">INVENTA</strong>, Tim NusaWorks
             </div>
-        </div>
-    </main>
+        </aside>
 
-    <footer class="py-6 text-center text-xs text-slate-500">
-        &copy; {{ date('Y') }} <strong class="text-slate-700 font-semibold">INVENTA</strong> &bull; Dikembangkan oleh <strong class="text-slate-700 font-semibold">Tim NusaWorks</strong> | S1 Sistem Informasi FT UNESA
-    </footer>
+        <div class="flex flex-col justify-between min-h-[100dvh] bg-white">
+            <main class="flex-1 flex items-start lg:items-center justify-center px-6 sm:px-10 lg:px-14 pt-6 pb-8 lg:py-10">
+                <div class="w-full max-w-xl">
+                    <div class="mb-7">
+                        <a href="{{ route('home') }}" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#092328] mb-5 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                            <span>Kembali ke Beranda</span>
+                        </a>
+
+                        <a href="{{ route('home') }}" class="lg:hidden inline-flex items-center gap-2 mb-5">
+                            <img src="/images/inventa-logo.svg" alt="INVENTA Logo" class="w-7 h-7">
+                            <span class="text-base font-black tracking-tight text-[#092328] leading-none">INVENTA</span>
+                        </a>
+
+                        <h1 class="text-2xl lg:text-3xl font-black text-[#092328] tracking-tight">Masuk ke Akun</h1>
+                        <p class="text-xs lg:text-sm text-slate-500 mt-1.5">
+                            Gunakan email dan password yang terdaftar untuk mengajukan peminjaman.
+                        </p>
+                    </div>
+
+                    @if (session('success') || session('status'))
+                        <div class="mb-5 p-3.5 bg-[#8BBB92]/15 border-l-2 border-[#2A835F] text-[#092328] text-xs">
+                            {{ session('success') ?? session('status') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="mb-5 p-3.5 bg-rose-50 border-l-2 border-rose-600 text-rose-800 text-xs">
+                            <ul class="list-disc list-inside space-y-0.5">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form action="{{ route('login') }}" method="POST" class="space-y-4">
+                        @csrf
+
+                        <div>
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus placeholder="nama@mhs.unesa.ac.id" class="form-input">
+                        </div>
+
+                        <div>
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" name="password" id="password" required placeholder="Masukkan password Anda" class="form-input">
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs pt-0.5">
+                            <label class="flex items-center gap-2 cursor-pointer text-slate-600">
+                                <input type="checkbox" name="remember" class="rounded border-slate-300 text-[#2A835F] focus:ring-[#2A835F]">
+                                <span>Ingat saya</span>
+                            </label>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="btn-primary">
+                                Masuk Akun
+                            </button>
+                        </div>
+                    </form>
+
+                    <p class="mt-6 text-xs text-slate-500">
+                        Belum punya akun peminjam?
+                        <a href="{{ route('register') }}" class="font-bold text-[#2A835F] hover:text-[#12544F] underline ml-0.5">
+                            Daftar di sini
+                        </a>
+                    </p>
+                </div>
+            </main>
+
+            <footer class="lg:hidden py-5 px-6 text-center text-xs text-slate-400">
+                &copy; {{ date('Y') }} <strong class="text-slate-600 font-bold">INVENTA</strong>, Tim NusaWorks
+            </footer>
+        </div>
+    </div>
 </body>
 </html>
