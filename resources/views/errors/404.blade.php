@@ -7,55 +7,55 @@
     <link rel="icon" type="image/svg+xml" href="/images/inventa-logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Lato', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Lato', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-between antialiased selection:bg-teal-500 selection:text-white">
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-            <a href="{{ url('/') }}" class="flex items-center gap-1 group">
-                <img src="/images/inventa-logo.svg" alt="INVENTA Logo" class="w-10 h-10 group-hover:scale-105 transition drop-shadow-sm">
-                <img src="/images/inventa-text.svg" alt="INVENTA" class="h-5 w-auto">
+<body class="bg-white text-[#092328] min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-[#2A835F] selection:text-white">
+    <header class="bg-[#092328] border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8 h-16 flex items-center">
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5">
+                <img src="/images/inventa-logo-dark.svg" alt="INVENTA Logo" class="w-7 h-7">
+                <span class="text-base md:text-lg font-black tracking-tight text-white leading-none">INVENTA</span>
             </a>
         </div>
     </header>
 
-    <main class="flex-1 flex items-center justify-center px-4 py-12">
-        <div class="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-sm text-center space-y-5">
-            <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200 flex items-center justify-center mx-auto text-xl font-extrabold shadow-xs">
-                404
-            </div>
-
-            <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-                    Halaman Tidak Ditemukan
-                </h1>
-            </div>
-
-            <div class="pt-2 flex justify-center">
-                <a href="{{ url('/') }}" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs transition shadow-sm inline-flex items-center justify-center gap-2">
+    <main class="flex-1 flex items-center justify-center px-6 py-12">
+        <div class="max-w-md w-full text-center space-y-4">
+            <p class="text-5xl sm:text-6xl font-black text-[#12544F] tracking-tight tabular-nums leading-none">404</p>
+            <h1 class="text-xl sm:text-2xl font-black text-[#092328] tracking-tight">
+                Halaman Tidak Ditemukan
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan.
+            </p>
+            <div class="pt-2">
+                <a href="{{ url('/') }}" class="inline-flex items-center justify-center px-6 py-2.5 rounded-md bg-[#2A835F] hover:bg-[#12544F] text-white font-bold text-sm transition">
                     Kembali ke Beranda
                 </a>
             </div>
         </div>
     </main>
 
-    <footer class="py-6 text-center text-xs text-slate-500">
-        &copy; {{ date('Y') }} <strong class="text-slate-700 font-semibold">INVENTA</strong> &bull; Dikembangkan oleh <strong class="text-slate-700 font-semibold">Tim NusaWorks</strong> | S1 Sistem Informasi FT UNESA
+    <footer class="bg-[#092328] text-slate-400 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-6 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+            <span>&copy; {{ date('Y') }} <strong class="text-white font-bold">INVENTA</strong>, Tim NusaWorks</span>
+            <span>Rumpun Informatika, Fakultas Teknik UNESA</span>
+        </div>
     </footer>
 </body>
 </html>
