@@ -73,12 +73,12 @@ class ViewLoan extends ViewRecord
                 ->openUrlInNewTab(),
 
             Action::make('return')
-                ->label(fn ($record) => $record->status === 'return_pending' ? 'Konfirmasi Pengembalian' : 'Barang Kembali')
+                ->label('Konfirmasi Pengembalian')
                 ->icon('heroicon-o-arrow-uturn-left')
                 ->color('info')
-                ->visible(fn ($record) => in_array($record->status, ['borrowed', 'return_pending']))
-                ->modalHeading(fn ($record) => $record->status === 'return_pending' ? 'Konfirmasi Verifikasi Pengembalian' : 'Proses Pengembalian Barang')
-                ->modalDescription(fn ($record) => $record->status === 'return_pending' ? 'Mahasiswa telah mengunggah bukti foto fisik barang. Pastikan kondisi fisik barang inventaris telah diperiksa di loket TU sebelum menyelesaikan transaksi.' : null)
+                ->visible(fn ($record) => $record->status === 'return_pending')
+                ->modalHeading('Konfirmasi Verifikasi Pengembalian')
+                ->modalDescription('Mahasiswa telah mengunggah bukti foto fisik barang. Pastikan kondisi fisik barang inventaris telah diperiksa di loket TU sebelum menyelesaikan peminjaman.')
                 ->modalSubmitActionLabel('Simpan & Selesaikan')
                 ->schema([
                     Select::make('return_condition')
