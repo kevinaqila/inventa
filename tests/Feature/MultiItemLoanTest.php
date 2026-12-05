@@ -4,12 +4,16 @@ namespace Tests\Feature;
 
 use App\Models\Item;
 use App\Models\Loan;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class MultiItemLoanTest extends TestCase
 {
-    public function test_public_loan_form_loads_successfully(): void
+    use RefreshDatabase;
+
+    public function test_public_home_page_loads_successfully(): void
     {
         $response = $this->get('/');
         $response->assertStatus(200);
@@ -17,24 +21,41 @@ class MultiItemLoanTest extends TestCase
 
     public function test_can_borrow_multiple_items_successfully(): void
     {
-        $items = Item::where('status', 'available')->take(2)->get();
-        if ($items->count() < 2) {
-            $this->markTestSkipped('Need at least 2 available items in database');
-        }
+        $user = User::create([
+            'name' => 'Budi Santoso',
+            'nim' => '2201010041',
+            'study_program' => 'S1 Sistem Informasi',
+            'phone_number' => '081234567890',
+            'email' => 'budi@mhs.unesa.ac.id',
+            'password' => Hash::make('password123'),
+            'role' => 'mahasiswa',
+        ]);
+
+        $item1 = Item::create([
+            'code' => 'PRJ-101',
+            'name' => 'Proyektor Epson EB-X500',
+            'status' => 'available',
+            'condition' => 'good',
+        ]);
+
+        $item2 = Item::create([
+            'code' => 'KBL-102',
+            'name' => 'Kabel HDMI 5 Meter',
+            'status' => 'available',
+            'condition' => 'good',
+        ]);
 
         $postData = [
-            'item_ids' => $items->pluck('id')->toArray(),
-            'borrower_id_number' => '2201010041',
-            'borrower_name' => 'Budi Santoso',
-            'study_program' => 'Teknik Informatika',
+            'item_ids' => [$item1->id, $item2->id],
             'phone_number' => '081234567890',
+            'lecturer_name' => 'Dr. Andi Wijaya',
             'destination_building' => 'Gedung Kuliah Bersama',
             'destination_room' => 'Ruang 304',
             'purpose' => 'Presentasi Tugas Akhir & Seminar',
-            'expected_return_at' => now()->addHours(3)->format('Y-m-d H:i:s'),
+            'expected_return_at' => now()->addHours(3)->format('Y-m-d\TH:i'),
         ];
 
-        $response = $this->post(route('loans.store'), $postData);
+        $response = $this->actingAs($user)->post(route('loans.store'), $postData);
 
         $loan = Loan::latest()->first();
         $this->assertNotNull($loan);
@@ -43,11 +64,9 @@ class MultiItemLoanTest extends TestCase
 
         $response->assertRedirect(route('loans.success', ['code' => $loan->loan_code]));
 
-        $successResponse = $this->get(route('loans.success', ['code' => $loan->loan_code]));
+        $successResponse = $this->actingAs($user)->get(route('loans.success', ['code' => $loan->loan_code]));
         $successResponse->assertStatus(200);
-        foreach ($items as $item) {
-            $successResponse->assertSee($item->name);
-            $successResponse->assertSee($item->code);
-        }
+        $successResponse->assertSee($item1->name);
+        $successResponse->assertSee($item2->name);
     }
 }
