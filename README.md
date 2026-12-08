@@ -1,26 +1,14 @@
-<p align="center">
-  <img src="public/images/inventa-logo.svg" alt="INVENTA" width="64" />
-</p>
+# INVENTA
 
-<h1 align="center">INVENTA</h1>
+Campus inventory lending & return management portal for the Informatics Department, Faculty of Engineering, UNESA.
 
-<p align="center">
-  Campus inventory lending &amp; return management portal for the Informatics Department, Faculty of Engineering, UNESA.
-</p>
+**Live:** [inventa-si.tech](https://inventa-si.tech)
 
-<p align="center">
-  <a href="https://inventa-si.tech"><strong>Live Demo &rarr;</strong></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3+" />
-  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13" />
-  <img src="https://img.shields.io/badge/Filament-v5-FDAE4B?style=flat-square" alt="Filament v5" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/PHPUnit-12-3C9CD7?style=flat-square" alt="PHPUnit 12" />
-</p>
-
----
+![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
+![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![Filament v5](https://img.shields.io/badge/Filament-v5-FDAE4B?style=flat-square)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+![PHPUnit 12](https://img.shields.io/badge/PHPUnit-12-3C9CD7?style=flat-square)
 
 ## Features
 
