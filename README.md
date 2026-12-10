@@ -2,7 +2,7 @@
 
 Campus inventory lending & return management portal for the Informatics Department, Faculty of Engineering, UNESA.
 
-**Live:** [inventa-si.tech](https://inventa-si.tech)
+**Live:** [inventa-si.tech](https://inventa-si.tech) | **Admin:** [inventa-si.tech/admin](https://inventa-si.tech/admin)
 
 ![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Laravel 13](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
